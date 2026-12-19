@@ -1,0 +1,14 @@
+#环境相关
+venv
+.env
+
+allure
+
+.idea
+.pytest_cache
+__pycache__
+
+temps
+report
+logs
+

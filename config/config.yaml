@@ -1,0 +1,16 @@
+env: test
+
+test:
+  base_url: "http://jsonplaceholder.typicode.com"
+  timeout: 15
+  verify_ssl: false
+  headers:
+    Content-Type: "application/json"
+    User-Agent: "MyTestFramework/1.0"
+
+prod:
+  base_url: "https://blog.youtube/"
+  timeout: 5
+  verify_ssl: true
+  headers:
+    Content-Type: "application/json"

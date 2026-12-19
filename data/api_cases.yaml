@@ -1,0 +1,49 @@
+cases:
+  - name: "获取帖子列表"
+    method: GET
+    path: "/posts"
+    check:
+      status_code: 200
+      field_type: "list"
+
+  - name: "获取单条帖子"
+    method: GET
+    path: "/posts/1"
+    check:
+      status_code: 200
+      field_equal:
+        - ["$.id", 1]
+      field_exists:
+        - "$.userId"
+        - "$.title"
+
+  - name: "创建帖子"
+    method: POST
+    path: "/posts"
+    json:
+      title: "角色-可莉"
+      body: "火元素法师"
+      userId: 1
+    check:
+      status_code: 201
+      field_exists:
+        - "$.id"
+
+  - name: "更新帖子"
+    method: PUT
+    path: "/posts/1"
+    json:
+      id: 1
+      title: "更新后的标题"
+      body: "更新内容"
+      userId: 1
+    check:
+      status_code: 200
+      field_equal:
+        - ["$.id", 1]
+
+  - name: "删除帖子"
+    method: DELETE
+    path: "/posts/1"
+    check:
+      status_code: 200
